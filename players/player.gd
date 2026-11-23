@@ -64,6 +64,8 @@ func _ready() -> void:
 
 	health_component.died.connect(_on_died)
 	if is_multiplayer_authority():
+		spring_arm_3d.add_excluded_object(get_rid())
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 		_create_hud()
 
 
@@ -71,6 +73,7 @@ func _create_hud() -> void:
 	var hud_layer: CanvasLayer = CanvasLayer.new()
 	var hearts: HeartsDisplay = HeartsDisplay.new()
 	hearts.position = Vector2(16, 16)
+	hearts.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	hud_layer.add_child(hearts)
 	add_child(hud_layer)
 	health_component.health_changed.connect(hearts.set_health)
@@ -78,10 +81,17 @@ func _create_hud() -> void:
 	var crosshair: Label = Label.new()
 	crosshair.text = "+"
 	crosshair.add_theme_font_size_override("font_size", 28)
-	crosshair.set_anchors_preset(Control.PRESET_FULL_RECT)
 	crosshair.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	crosshair.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	crosshair.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	crosshair.set_anchors_preset(Control.PRESET_CENTER)
+	crosshair.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	crosshair.grow_vertical = Control.GROW_DIRECTION_BOTH
+	crosshair.custom_minimum_size = Vector2(32, 32)
+	crosshair.offset_left = -16
+	crosshair.offset_top = -16
+	crosshair.offset_right = 16
+	crosshair.offset_bottom = 16
 	hud_layer.add_child(crosshair)
 
 
@@ -100,8 +110,13 @@ func _on_died() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if not is_multiplayer_authority():
 		return
+	if event.is_action_pressed("ui_cancel"):
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+		return
+	if event is InputEventMouseButton and event.pressed and Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	var mouse_motion: InputEventMouseMotion = event as InputEventMouseMotion
-	if mouse_motion:
+	if mouse_motion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		camera_pivot.rotation.y -= mouse_motion.relative.x * mouse_sensitivity
 		camera_pivot.rotation.x = clamp(
 			camera_pivot.rotation.x - mouse_motion.relative.y * mouse_sensitivity,
