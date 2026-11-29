@@ -13,6 +13,7 @@ extends CharacterBody3D
 @onready var dash_cooldown_timer: Timer = $DashCooldownTimer
 
 @onready var weapon_socket: Node3D = $Model/WeaponSocket
+@onready var animator: AnimationPlayer = $Model/SkeletonMage/AnimationPlayer
 @onready var collision_shape_3d: CollisionShape3D = $CollisionShape3D
 @onready var health_component: HealthComponent = $HealthComponent
 @onready var hitbox_component: HitboxComponent = $HitboxComponent
@@ -46,6 +47,16 @@ var _weapon: Weapon
 var weapon_index: int = 0
 ## Previous frame's held state of the attack input, for press-edge detection.
 var _attack_held: bool = false
+
+## Locomotion animation state. Set by the owning peer in _physics_process and
+## replicated to every other peer through the MultiplayerSynchronizer, so no
+## extra RPC is needed for looping clips (idle/run/jump).
+@export var anim_state: StringName = &"idle" :
+	set(value):
+		if anim_state == value:
+			return
+		anim_state = value
+		_apply_anim_state.rpc(value)
 
 func _ready() -> void:
 	sync_timer.timeout.connect(_on_sync_timeout)
@@ -171,10 +182,19 @@ func _physics_process(delta: float) -> void:
 	if is_dashing:
 		velocity.x = dash_direction.x * dash_speed
 		velocity.z = dash_direction.z * dash_speed
+		anim_state = &"jump"
 	else:
 		if attack_held:
 			attack(attack_pressed)
-		
+			if attack_pressed:
+				# One-shot cast clip on every peer; takes priority over loops.
+				_play_spellcast.rpc()
+		# Locomotion state is evaluated every frame; while the one-shot cast
+		# clip plays, _play_loop() defers to it instead of interrupting.
+		if not is_on_floor():
+			anim_state = &"jump"
+		else:
+			anim_state = &"idle" if Vector2(velocity.x, velocity.z).length() < 0.5 else &"run"
 		var target: Vector2 = Vector2(direction.x, direction.z) * move_speed
 		var current_speed: Vector2 = Vector2(velocity.x, velocity.z)
 		var decel: float = acceleration
@@ -194,6 +214,39 @@ func attack(just_pressed: bool = true) -> void:
 		return
 	var direction: Vector3 = -camera_3d.global_transform.basis.z
 	_weapon.attack(direction, just_pressed)
+
+
+## Play a looping locomotion clip on every peer. Called locally by the owner
+## (via the anim_state setter) and remotely through the RPC.
+@rpc("authority", "call_local", "reliable")
+func _apply_anim_state(state: StringName) -> void:
+	match state:
+		&"run":
+			_play_loop(&"Running_A")
+		&"jump":
+			_play_loop(&"Jump_Idle")
+		_:
+			_play_loop(&"Idle")
+
+
+## One-shot cast clip, retriggered on every attack press. While it plays it
+## takes priority over locomotion loops; when it finishes the current
+## locomotion state resumes.
+@rpc("authority", "call_local", "reliable")
+func _play_spellcast() -> void:
+	animator.stop()
+	animator.play(&"Spellcast_Shoot")
+
+
+func _play_loop(clip: StringName) -> void:
+	if animator.is_playing() and animator.current_animation == &"Spellcast_Shoot":
+		return
+	if animator.current_animation == clip and animator.is_playing():
+		return
+	var animation: Animation = animator.get_animation(clip)
+	animation.loop_mode = Animation.LOOP_LINEAR
+	animator.play(clip)
+
 
 func _on_sync_timeout() -> void:
 	_sync.rpc(global_position, velocity)

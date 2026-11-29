@@ -4,10 +4,9 @@
 [ext_resource type="Script" path="res://components/health_component.gd" id="2_health"]
 [ext_resource type="Script" path="res://components/hitbox_component.gd" id="3_hitbox"]
 [ext_resource type="Script" path="res://components/contact_damage_component.gd" id="4_contact"]
+[ext_resource type="PackedScene" uid="uid://cc64dw646ljxo" path="res://assets/characters/Zombie.glb" id="5_zombie"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_enemy"]
-
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_enemy"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_hitbox"]
 radius = 0.6
@@ -24,6 +23,9 @@ properties/0/replication_mode = 1
 properties/1/path = NodePath("Model:rotation")
 properties/1/spawn = true
 properties/1/replication_mode = 1
+properties/2/path = NodePath(".:anim_state")
+properties/2/spawn = true
+properties/2/replication_mode = 1
 
 [node name="Enemy" type="CharacterBody3D"]
 script = ExtResource("1_enemy")
@@ -39,10 +41,10 @@ text = "Enemy"
 
 [node name="Model" type="Node3D" parent="."]
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Model"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4413216, 0)
-mesh = SubResource("CapsuleMesh_enemy")
-skeleton = NodePath("../..")
+; Zombie is lifted by the collision capsule's bottom offset (CollisionShape3D y=1.456 - capsule half-height 1.0)
+; so its feet rest on the floor; scale matches the player mage's ~2.16 body height.
+[node name="Zombie" parent="Model" instance=ExtResource("5_zombie")]
+transform = Transform3D(0.575, 0, 0, 0, 0.575, 0, 0, 0, 0.575, 0, 0.4563465, 0)
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="."]
 replication_config = SubResource("SceneReplicationConfig_enemy")

@@ -7,6 +7,16 @@ extends CharacterBody3D
 @onready var label_3d: Label3D = $Label3D
 @onready var model: Node3D = $Model
 @onready var health_component: HealthComponent = $HealthComponent
+@onready var animator: AnimationPlayer = $Model/Zombie/AnimationPlayer
+
+## Locomotion animation state. Set by the server (the enemy's multiplayer
+## authority) and replicated through the MultiplayerSynchronizer.
+@export var anim_state: StringName = &"idle" :
+	set(value):
+		if anim_state == value:
+			return
+		anim_state = value
+		_apply_anim_state(value)
 
 
 func _ready() -> void:
@@ -31,6 +41,7 @@ func _physics_process(delta: float) -> void:
 		direction = direction.normalized()
 		target_speed = Vector2(direction.x, direction.z) * move_speed
 		model.rotation.y = lerp_angle(model.rotation.y, atan2(direction.x, direction.z), 0.1)
+	anim_state = &"run" if target else &"idle"
 
 	var current_speed: Vector2 = Vector2(velocity.x, velocity.z)
 	var result: Vector2 = current_speed.move_toward(target_speed, acceleration * delta)
@@ -60,3 +71,13 @@ func _on_died() -> void:
 	# The Enemies MultiplayerSpawner despawns it on clients.
 	if multiplayer.is_server():
 		queue_free()
+
+
+## Play the looping clip for the current locomotion state. Runs on every peer
+## (invoked locally when the replicated anim_state property changes).
+func _apply_anim_state(state: StringName) -> void:
+	var clip: StringName = &"Run" if state == &"run" else &"Idle"
+	if animator.is_playing() and animator.current_animation == clip:
+		return
+	animator.get_animation(clip).loop_mode = Animation.LOOP_LINEAR
+	animator.play(clip)
