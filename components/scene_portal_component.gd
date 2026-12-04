@@ -31,6 +31,8 @@ func _physics_process(_delta: float) -> void:
 
 
 func _try_trigger() -> void:
+	if Game.instance.tutorial:
+		return
 	if not multiplayer.is_server() or _triggered or locked:
 		return
 

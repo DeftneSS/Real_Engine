@@ -27,6 +27,8 @@ const WEAPON_SCENES: Array[PackedScene] = [
 	preload("res://weapon/spellgun/spellgun.tscn"),
 	preload("res://weapon/stave/basic_stave/basic_stave.tscn"),
 ]
+const PAUSE_MENU_SCENE: PackedScene = preload("res://ui/pause_menu.tscn")
+const TUTORIAL_HUD_SCENE: PackedScene = preload("res://ui/tutorial_hud.tscn")
 
 @export var move_speed: float = 5
 @export var jump_speed: float = 7
@@ -76,8 +78,14 @@ func _ready() -> void:
 	health_component.died.connect(_on_died)
 	if is_multiplayer_authority():
 		spring_arm_3d.add_excluded_object(get_rid())
-		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+		if get_window().has_focus():
+			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 		_create_hud()
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_APPLICATION_FOCUS_OUT and is_multiplayer_authority():
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 
 func _create_hud() -> void:
@@ -104,6 +112,9 @@ func _create_hud() -> void:
 	crosshair.offset_right = 16
 	crosshair.offset_bottom = 16
 	hud_layer.add_child(crosshair)
+	hud_layer.add_child(PAUSE_MENU_SCENE.instantiate())
+	if Game.instance.tutorial:
+		hud_layer.add_child(TUTORIAL_HUD_SCENE.instantiate())
 
 
 # Emitted on every peer (health is broadcast by the server).
@@ -120,9 +131,6 @@ func _on_died() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if not is_multiplayer_authority():
-		return
-	if event.is_action_pressed("ui_cancel"):
-		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 		return
 	if event is InputEventMouseButton and event.pressed and Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED

@@ -7,20 +7,23 @@ extends MultiplayerSynchronizer
 @export var dash: bool
 @export var attack: bool
 
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	if not is_multiplayer_authority():
 		return
-	
+
+	if not get_window().has_focus():
+		move_input = Vector2.ZERO
+		attack = false
+		return
+
 	move_input = Input.get_vector("move_left", "move_right", "move_forward", "move_backward")
-	
+
 	if Input.is_action_just_pressed("jump"):
 		broadcast_jump.rpc()
-	
+
 	if Input.is_action_just_pressed("dash"):
 		broadcast_dash.rpc()
-	
-	# Held state (not a one-shot): components with `automatic` keep firing
-	# while the button is down; the owner also uses it to detect the press edge.
+
 	attack = Input.is_action_pressed("attack")
 	
 

@@ -1,0 +1,121 @@
+[gd_scene format=3 uid="uid://dhfyfmch0flvc"]
+
+[ext_resource type="Theme" uid="uid://c16epk45466ai" path="res://ui/dungeon_theme.tres" id="1_theme"]
+
+[node name="TutorialHud" type="Control" unique_id=350001315]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("1_theme")
+
+[node name="Banner" type="Label" parent="." unique_id=1294617589]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -300.0
+offset_top = 24.0
+offset_right = 300.0
+offset_bottom = 60.0
+grow_horizontal = 2
+theme_type_variation = &"Subtitle"
+text = "TUTORIAL "
+horizontal_alignment = 1
+
+[node name="Controls" type="PanelContainer" parent="." unique_id=782915374]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = -268.0
+offset_right = 372.0
+offset_bottom = -24.0
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="Column" type="VBoxContainer" parent="Controls" unique_id=1497829579]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Heading" type="Label" parent="Controls/Column" unique_id=342624013]
+layout_mode = 2
+theme_type_variation = &"Key"
+theme_override_font_sizes/font_size = 24
+text = "Controles"
+
+[node name="Grid" type="GridContainer" parent="Controls/Column" unique_id=1162468102]
+layout_mode = 2
+theme_override_constants/h_separation = 20
+theme_override_constants/v_separation = 8
+columns = 2
+
+[node name="K1" type="Label" parent="Controls/Column/Grid" unique_id=1115975222]
+layout_mode = 2
+theme_type_variation = &"Key"
+text = "W A S D"
+
+[node name="V1" type="Label" parent="Controls/Column/Grid" unique_id=836677865]
+layout_mode = 2
+theme_type_variation = &"Hint"
+text = "Moverte"
+
+[node name="K2" type="Label" parent="Controls/Column/Grid" unique_id=808516237]
+layout_mode = 2
+theme_type_variation = &"Key"
+text = "Ratón"
+
+[node name="V2" type="Label" parent="Controls/Column/Grid" unique_id=76479303]
+layout_mode = 2
+theme_type_variation = &"Hint"
+text = "Mirar y apuntar"
+
+[node name="K3" type="Label" parent="Controls/Column/Grid" unique_id=2071268606]
+layout_mode = 2
+theme_type_variation = &"Key"
+text = "Espacio"
+
+[node name="V3" type="Label" parent="Controls/Column/Grid" unique_id=20357620]
+layout_mode = 2
+theme_type_variation = &"Hint"
+text = "Saltar"
+
+[node name="K4" type="Label" parent="Controls/Column/Grid" unique_id=2147451493]
+layout_mode = 2
+theme_type_variation = &"Key"
+text = "Shift"
+
+[node name="V4" type="Label" parent="Controls/Column/Grid" unique_id=159006905]
+layout_mode = 2
+theme_type_variation = &"Hint"
+text = "Dash (impulso rápido)"
+
+[node name="K5" type="Label" parent="Controls/Column/Grid" unique_id=1008654588]
+layout_mode = 2
+theme_type_variation = &"Key"
+text = "Clic izq."
+
+[node name="V5" type="Label" parent="Controls/Column/Grid" unique_id=254635608]
+layout_mode = 2
+theme_type_variation = &"Hint"
+text = "Atacar (mantener para disparar)"
+
+[node name="K6" type="Label" parent="Controls/Column/Grid" unique_id=424258360]
+layout_mode = 2
+theme_type_variation = &"Key"
+text = "Esc"
+
+[node name="V6" type="Label" parent="Controls/Column/Grid" unique_id=1115528355]
+layout_mode = 2
+theme_type_variation = &"Hint"
+text = "Pausa"
+
+[node name="Goal" type="Label" parent="Controls/Column" unique_id=51468530]
+layout_mode = 2
+theme_type_variation = &"Hint"
+text = "Practica moverte, dashear y atacar. Pulsa Esc para salir al menú."
+autowrap_mode = 3

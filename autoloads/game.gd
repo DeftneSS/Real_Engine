@@ -16,6 +16,7 @@ static var instance: Game
 @export var main_scene: PackedScene
 
 var players: Array[Statics.PlayerData] = []
+var tutorial: bool = false
 var change_window_scale : bool = true :
 	set(value):
 		var last_value: bool = change_window_scale
