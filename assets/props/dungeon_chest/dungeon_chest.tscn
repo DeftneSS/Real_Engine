@@ -8,7 +8,6 @@
 size = Vector3(1.35, 1.03, 0.95)
 
 [node name="DungeonChest" type="StaticBody3D"]
-visible = false
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.515, 0)

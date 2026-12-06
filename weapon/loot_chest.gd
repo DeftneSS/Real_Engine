@@ -159,7 +159,8 @@ func _build_marker() -> void:
 	var marker: Label3D = Label3D.new()
 	marker.text = "F"
 	marker.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-	marker.position = Vector3(0, 0.9, 0)
+	# Clears the lid of the dungeon chest mesh, which is 1.03 m tall.
+	marker.position = Vector3(0, 1.4, 0)
 	marker.font_size = 64
 	marker.outline_size = 16
 	marker.modulate = Color(1, 0.85, 0.4)
