@@ -12,6 +12,9 @@ extends Node3D
 
 var _ended: bool = false
 
+signal objectives_cleared
+var _cleared: bool = false
+
 
 func _ready() -> void:
 	player_spawner.spawn_function = _spawn_player
@@ -61,9 +64,16 @@ func _on_enemy_removed(_node: Node) -> void:
 
 
 func _check_end_conditions() -> void:
-	if not is_inside_tree() or _ended or end_screen == null:
+	if not is_inside_tree() or _ended:
 		return
 	if not multiplayer.is_server():
+		return
+
+	if not _cleared and enemies_remaining() == 0:
+		_cleared = true
+		_announce_cleared.rpc()
+
+	if end_screen == null:
 		return
 
 	if get_tree().get_nodes_in_group("players").is_empty():
@@ -77,6 +87,11 @@ func _check_end_conditions() -> void:
 	if enemies_remaining() == 0:
 		_ended = true
 		_show_end.rpc(true)
+
+
+@rpc("reliable", "call_local")
+func _announce_cleared() -> void:
+	objectives_cleared.emit()
 
 
 @rpc("reliable", "call_local")

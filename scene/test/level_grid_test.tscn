@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="MeshLibrary" path="res://assets/tilesets/low_poly_dungeon/low_poly_dungeon_library.tres" id="1_mvarq"]
-[ext_resource type="Script" path="res://scene/level_grid_test.gd" id="2_n2x1s"]
+[ext_resource type="Script" uid="uid://bu1b314r8wex1" path="res://scene/test/level_grid_test.gd" id="2_n2x1s"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_dg3ws"]
 sky_horizon_color = Color(0.66, 0.67, 0.69, 1)

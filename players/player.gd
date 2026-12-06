@@ -214,6 +214,9 @@ func _physics_process(delta: float) -> void:
 		velocity.z = result.y
 	
 	move_and_slide()
+		
+	if is_dashing and is_on_wall():
+		is_dashing = false
 	
 
 func attack(just_pressed: bool = true) -> void:

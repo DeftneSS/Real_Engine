@@ -1,0 +1,28 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/props/dungeon_chest/chest_bottom.tres" id="1_bottom"]
+[ext_resource type="ArrayMesh" path="res://assets/props/dungeon_chest/chest_top.tres" id="2_top"]
+[ext_resource type="ArrayMesh" path="res://assets/props/dungeon_chest/chest_gold.tres" id="3_gold"]
+
+[sub_resource type="BoxShape3D" id="ChestBox"]
+size = Vector3(1.35, 1.03, 0.95)
+
+[node name="DungeonChest" type="StaticBody3D"]
+visible = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.515, 0)
+shape = SubResource("ChestBox")
+
+[node name="Bottom" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.53, 0)
+mesh = ExtResource("1_bottom")
+
+[node name="Top" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.948, 0)
+mesh = ExtResource("2_top")
+
+[node name="Gold" type="MeshInstance3D" parent="."]
+visible = false
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.63, 0)
+mesh = ExtResource("3_gold")

@@ -21,6 +21,7 @@ radius = 0.6
 height = 2.2
 
 [node name="Player" type="CharacterBody3D" unique_id=1611180337]
+safe_margin = 0.04
 script = ExtResource("1_l271l")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=525107169]
