@@ -128,6 +128,7 @@ func _stop_timer() -> void:
 @rpc("reliable", "call_local")
 func _start_game() -> void:
 	Game.instance.set_current_player_vote(false)
+	Game.instance.reset_loot()
 	get_tree().change_scene_to_packed(Game.instance.main_scene)
 
 

@@ -46,6 +46,15 @@ func set_bonus(bonus: int) -> void:
 	_apply_totals.rpc(new_max, new_current)
 
 
+## Applies a carried-over weapon bonus at spawn time with full health. Runs
+## locally on every peer (deterministic), so no RPC to a node that may not
+## exist yet on clients.
+func restore_bonus(bonus: int) -> void:
+	max_health = _base_max_health + bonus
+	current_health = max_health
+	health_changed.emit(current_health, max_health)
+
+
 # any_peer because the owning node's authority may be a client (players),
 # but only the server is allowed to change health. sender 0 is the server's
 # own call_local; sender 1 is the server as seen by the other peers.

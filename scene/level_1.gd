@@ -59,6 +59,8 @@ func _spawn_player(data: Dictionary) -> Node:
 	# Runs before the spawner adds it to the tree (i.e. before _ready), so the
 	# weapon is chosen in time. Spawn data is identical on every peer.
 	player_inst.weapon_index = player_data.weapon_index
+	player_inst.loot_kind = player_data.loot_kind
+	player_inst.loot_rarity = player_data.loot_rarity
 	var spawn_point: Node3D = spawn_points.get_child(player_data.index)
 	player_inst.position = spawn_point.global_position
 

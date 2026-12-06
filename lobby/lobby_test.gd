@@ -73,6 +73,7 @@ func _on_start_game_timeout() -> void:
 
 @rpc("reliable", "call_local")
 func _start_game() -> void:
+	Game.instance.reset_loot()
 	get_tree().change_scene_to_packed(Game.instance.main_scene)
 
 

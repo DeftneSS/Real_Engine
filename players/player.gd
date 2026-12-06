@@ -50,6 +50,9 @@ var _weapon: Weapon
 var _revive_marker: ReviveMarker
 ## Index into WEAPON_SCENES; set by Level._spawn_player before _ready().
 var weapon_index: int = 0
+## Chest weapon kept between levels; set by Level._spawn_player. -1 = none.
+var loot_kind: int = -1
+var loot_rarity: int = 0
 ## Set while the loot cards are open so the mouse click does not recapture
 ## the cursor and movement/attack stay frozen.
 var weapon_choice_open: bool = false
@@ -77,9 +80,14 @@ func _ready() -> void:
 		sync_timer.start()
 	add_to_group("players")
 	
-	_weapon = WEAPON_SCENES[weapon_index].instantiate()
-	_weapon.wielder_id = player_data.id
-	weapon_socket.add_child(_weapon)
+	if loot_kind >= 0:
+		# Carry over the chest weapon from the previous level.
+		_equip(loot_kind, loot_rarity)
+		health_component.restore_bonus(WeaponStats.health(loot_kind, loot_rarity))
+	else:
+		_weapon = WEAPON_SCENES[weapon_index].instantiate()
+		_weapon.wielder_id = player_data.id
+		weapon_socket.add_child(_weapon)
 
 	health_component.died.connect(_on_died)
 	health_component.revived.connect(_on_revived)
@@ -311,11 +319,24 @@ func equip_loot(kind: int, rarity: int) -> void:
 		return
 	if kind < 0 or kind >= WeaponStats.SCENES.size():
 		return
+	if not _equip(kind, rarity):
+		return
+	# Remembered on every peer so the next level spawns with it.
+	var player_data: Statics.PlayerData = Game.instance.get_player(get_multiplayer_authority())
+	if player_data:
+		player_data.loot_kind = kind
+		player_data.loot_rarity = rarity
+	if multiplayer.is_server():
+		health_component.set_bonus(WeaponStats.health(kind, rarity))
+
+
+## Replaces the current weapon with a chest weapon. Returns false if invalid.
+func _equip(kind: int, rarity: int) -> bool:
 	var instanced: Node = WeaponStats.SCENES[kind].instantiate()
 	var weapon: Weapon = instanced as Weapon
 	if weapon == null:
 		instanced.queue_free()
-		return
+		return false
 	var previous: Weapon = _weapon
 	weapon.name = "EquippedWeapon"
 	weapon_socket.add_child(weapon)
@@ -324,5 +345,4 @@ func equip_loot(kind: int, rarity: int) -> void:
 	if is_instance_valid(previous) and previous != weapon:
 		previous.queue_free()
 	WeaponStats.apply(weapon, kind, rarity)
-	if multiplayer.is_server():
-		health_component.set_bonus(WeaponStats.health(kind, rarity))
+	return true

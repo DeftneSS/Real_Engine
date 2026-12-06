@@ -131,6 +131,13 @@ func set_current_player_vote(vote: bool) -> void:
 	set_player_vote.rpc(multiplayer.get_unique_id(), vote)
 
 
+## Forget chest weapons; call when a new run starts from the lobby.
+func reset_loot() -> void:
+	for player: Statics.PlayerData in players:
+		player.loot_kind = -1
+		player.loot_rarity = 0
+
+
 func reset_votes() -> void:
 	for player: Statics.PlayerData in players:
 		set_player_vote.rpc(player.id, false)

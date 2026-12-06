@@ -37,6 +37,10 @@ class PlayerData:
 	# Index into Player.WEAPON_SCENES; assigned by the server so every peer
 	# equips the same weapon (and therefore the same node paths for RPCs).
 	var weapon_index: int = 0
+	# Weapon picked from a loot chest (WeaponStats.Kind / Rarity), kept between
+	# levels. loot_kind < 0 means no chest weapon yet.
+	var loot_kind: int = -1
+	var loot_rarity: int = 0
 	
 	func _init(new_id: int, new_name: String, new_index: int = -1, new_role: Role = Role.NONE) -> void:
 		id = new_id
@@ -54,13 +58,17 @@ class PlayerData:
 			"index": index,
 			"role": role,
 			"vote": vote,
-			"weapon_index": weapon_index
+			"weapon_index": weapon_index,
+			"loot_kind": loot_kind,
+			"loot_rarity": loot_rarity
 		}
 	
 	static func from_dict(data: Dictionary) -> PlayerData:
 		var player: PlayerData = PlayerData.new(data.id, data.name, data.index, data.role)
 		player.vote = data.vote
 		player.weapon_index = data.get("weapon_index", 0)
+		player.loot_kind = data.get("loot_kind", -1)
+		player.loot_rarity = data.get("loot_rarity", 0)
 		return player
 	
 	func update(player_data: PlayerData) -> void:
