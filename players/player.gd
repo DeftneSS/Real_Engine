@@ -40,7 +40,7 @@ const TUTORIAL_HUD_SCENE: PackedScene = preload("res://ui/tutorial_hud.tscn")
 @export var dash_direction: Vector3 = Vector3.ZERO
 @export var dash_friction: float = 120
 
-@export var mouse_sensitivity: float = 0.05 
+@export var mouse_sensitivity: float = 0.025 
 @export var camera_min_pitch: float = -20
 @export var camera_max_pitch: float = 30
 

@@ -67,7 +67,7 @@ data = {
 mesh_library = ExtResource("4_lib")
 cell_size = Vector3(2.106, 3.06, 2.106)
 data = {
-"cells": PackedInt32Array(65519, 65516, 41, 4, 65516, 41, 65540, 65516, 41, 131055, 65516, 41, 65540, 65532, 41, 4, 65532, 41, 65519, 65532, 41, 131055, 65532, 41, 131055, 2, 41, 65519, 2, 41, 10, 2, 41, 65546, 2, 41, 65552, 7, 41, 16, 7, 41, 16, 13, 41, 65552, 13, 41, 65546, 18, 41, 10, 18, 41, 65519, 18, 41, 131055, 18, 41, 65547, 8, 1441833, 65547, 9, 1441833, 65547, 12, 1441833, 65547, 13, 1441833, 11, 8, 1441833, 11, 13, 1441833, 65547, 10, 1441833, 65547, 11, 1441833, 11, 12, 1441833, 11, 11, 1441833, 11, 10, 1441833, 11, 9, 1441833)
+"cells": PackedInt32Array(65519, 65516, 41, 4, 65516, 41, 65540, 65516, 41, 131055, 65516, 41, 65540, 65532, 41, 4, 65532, 41, 65519, 65532, 1441833, 131055, 65532, 41, 131055, 2, 41, 65519, 2, 41, 10, 2, 41, 65546, 2, 41, 65552, 7, 41, 16, 7, 41, 16, 13, 41, 65552, 13, 41, 65546, 18, 41, 10, 18, 41, 65519, 18, 41, 131055, 18, 41, 65547, 8, 1441833, 65547, 9, 1441833, 65547, 12, 1441833, 65547, 13, 1441833, 11, 8, 1441833, 11, 13, 1441833, 65547, 10, 1441833, 65547, 11, 1441833, 11, 12, 1441833, 11, 11, 1441833, 11, 10, 1441833, 11, 9, 1441833)
 }
 metadata/_editor_floor_ = Vector3(0, 0, 0)
 
@@ -292,279 +292,254 @@ omni_attenuation = 1.3
 
 [node name="Hazards" type="Node3D" parent="." unique_id=414399383]
 
-[node name="Spike1" type="Area3D" parent="Hazards"]
+[node name="Spike1" type="Area3D" parent="Hazards" unique_id=1595359764]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.537, 0.6, -24.219)
 collision_layer = 0
 collision_mask = 2
 monitorable = false
 script = ExtResource("5_hazard")
-damage = 1
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Hazards/Spike1"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hazards/Spike1" unique_id=893892921]
 shape = SubResource("HazardCell")
 
-[node name="Spike2" type="Area3D" parent="Hazards"]
+[node name="Spike2" type="Area3D" parent="Hazards" unique_id=340210225]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.537, 0.6, -22.113)
 collision_layer = 0
 collision_mask = 2
 monitorable = false
 script = ExtResource("5_hazard")
-damage = 1
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Hazards/Spike2"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hazards/Spike2" unique_id=256363286]
 shape = SubResource("HazardCell")
 
-[node name="Spike3" type="Area3D" parent="Hazards"]
+[node name="Spike3" type="Area3D" parent="Hazards" unique_id=1137015019]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.537, 0.6, 22.113)
 collision_layer = 0
 collision_mask = 2
 monitorable = false
 script = ExtResource("5_hazard")
-damage = 1
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Hazards/Spike3"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hazards/Spike3" unique_id=342241506]
 shape = SubResource("HazardCell")
 
-[node name="Spike4" type="Area3D" parent="Hazards"]
+[node name="Spike4" type="Area3D" parent="Hazards" unique_id=187732737]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.537, 0.6, 24.219)
 collision_layer = 0
 collision_mask = 2
 monitorable = false
 script = ExtResource("5_hazard")
-damage = 1
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Hazards/Spike4"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hazards/Spike4" unique_id=1020393971]
 shape = SubResource("HazardCell")
 
-[node name="Spike5" type="Area3D" parent="Hazards"]
+[node name="Spike5" type="Area3D" parent="Hazards" unique_id=547077692]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.431, 0.6, -24.219)
 collision_layer = 0
 collision_mask = 2
 monitorable = false
 script = ExtResource("5_hazard")
-damage = 1
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Hazards/Spike5"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hazards/Spike5" unique_id=1172492481]
 shape = SubResource("HazardCell")
 
-[node name="Spike6" type="Area3D" parent="Hazards"]
+[node name="Spike6" type="Area3D" parent="Hazards" unique_id=625676446]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.431, 0.6, -22.113)
 collision_layer = 0
 collision_mask = 2
 monitorable = false
 script = ExtResource("5_hazard")
-damage = 1
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Hazards/Spike6"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hazards/Spike6" unique_id=1971366654]
 shape = SubResource("HazardCell")
 
-[node name="Spike7" type="Area3D" parent="Hazards"]
+[node name="Spike7" type="Area3D" parent="Hazards" unique_id=1741581305]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.431, 0.6, 22.113)
 collision_layer = 0
 collision_mask = 2
 monitorable = false
 script = ExtResource("5_hazard")
-damage = 1
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Hazards/Spike7"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hazards/Spike7" unique_id=1900637998]
 shape = SubResource("HazardCell")
 
-[node name="Spike8" type="Area3D" parent="Hazards"]
+[node name="Spike8" type="Area3D" parent="Hazards" unique_id=496625979]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.431, 0.6, 24.219)
 collision_layer = 0
 collision_mask = 2
 monitorable = false
 script = ExtResource("5_hazard")
-damage = 1
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Hazards/Spike8"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hazards/Spike8" unique_id=1302003580]
 shape = SubResource("HazardCell")
 
-[node name="Spike9" type="Area3D" parent="Hazards"]
+[node name="Spike9" type="Area3D" parent="Hazards" unique_id=218925684]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.007, 0.6, -1.053)
 collision_layer = 0
 collision_mask = 2
 monitorable = false
 script = ExtResource("5_hazard")
-damage = 1
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Hazards/Spike9"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hazards/Spike9" unique_id=48785049]
 shape = SubResource("HazardCell")
 
-[node name="Spike10" type="Area3D" parent="Hazards"]
+[node name="Spike10" type="Area3D" parent="Hazards" unique_id=457468241]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.007, 0.6, 1.053)
 collision_layer = 0
 collision_mask = 2
 monitorable = false
 script = ExtResource("5_hazard")
-damage = 1
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Hazards/Spike10"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hazards/Spike10" unique_id=72499266]
 shape = SubResource("HazardCell")
 
-[node name="Spike11" type="Area3D" parent="Hazards"]
+[node name="Spike11" type="Area3D" parent="Hazards" unique_id=2066541328]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.901, 0.6, -1.053)
 collision_layer = 0
 collision_mask = 2
 monitorable = false
 script = ExtResource("5_hazard")
-damage = 1
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Hazards/Spike11"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hazards/Spike11" unique_id=1692255461]
 shape = SubResource("HazardCell")
 
-[node name="Spike12" type="Area3D" parent="Hazards"]
+[node name="Spike12" type="Area3D" parent="Hazards" unique_id=1069599007]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.901, 0.6, 1.053)
 collision_layer = 0
 collision_mask = 2
 monitorable = false
 script = ExtResource("5_hazard")
-damage = 1
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Hazards/Spike12"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hazards/Spike12" unique_id=2086095214]
 shape = SubResource("HazardCell")
 
-[node name="Spike13" type="Area3D" parent="Hazards"]
+[node name="Spike13" type="Area3D" parent="Hazards" unique_id=793620987]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.371, 0.6, -1.053)
 collision_layer = 0
 collision_mask = 2
 monitorable = false
 script = ExtResource("5_hazard")
-damage = 1
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Hazards/Spike13"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hazards/Spike13" unique_id=1141349400]
 shape = SubResource("HazardCell")
 
-[node name="Spike14" type="Area3D" parent="Hazards"]
+[node name="Spike14" type="Area3D" parent="Hazards" unique_id=495617337]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.371, 0.6, 1.053)
 collision_layer = 0
 collision_mask = 2
 monitorable = false
 script = ExtResource("5_hazard")
-damage = 1
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Hazards/Spike14"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hazards/Spike14" unique_id=707627197]
 shape = SubResource("HazardCell")
 
-[node name="Spike15" type="Area3D" parent="Hazards"]
+[node name="Spike15" type="Area3D" parent="Hazards" unique_id=1991555519]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.371, 0.6, 22.113)
 collision_layer = 0
 collision_mask = 2
 monitorable = false
 script = ExtResource("5_hazard")
-damage = 1
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Hazards/Spike15"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hazards/Spike15" unique_id=301562275]
 shape = SubResource("HazardCell")
 
-[node name="Spike16" type="Area3D" parent="Hazards"]
+[node name="Spike16" type="Area3D" parent="Hazards" unique_id=1730676173]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.371, 0.6, 24.219)
 collision_layer = 0
 collision_mask = 2
 monitorable = false
 script = ExtResource("5_hazard")
-damage = 1
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Hazards/Spike16"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hazards/Spike16" unique_id=928572285]
 shape = SubResource("HazardCell")
 
-[node name="Spike17" type="Area3D" parent="Hazards"]
+[node name="Spike17" type="Area3D" parent="Hazards" unique_id=1414809694]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.265, 0.6, -1.053)
 collision_layer = 0
 collision_mask = 2
 monitorable = false
 script = ExtResource("5_hazard")
-damage = 1
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Hazards/Spike17"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hazards/Spike17" unique_id=1186420946]
 shape = SubResource("HazardCell")
 
-[node name="Spike18" type="Area3D" parent="Hazards"]
+[node name="Spike18" type="Area3D" parent="Hazards" unique_id=1831779355]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.265, 0.6, 1.053)
 collision_layer = 0
 collision_mask = 2
 monitorable = false
 script = ExtResource("5_hazard")
-damage = 1
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Hazards/Spike18"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hazards/Spike18" unique_id=707492250]
 shape = SubResource("HazardCell")
 
-[node name="Spike19" type="Area3D" parent="Hazards"]
+[node name="Spike19" type="Area3D" parent="Hazards" unique_id=1350206419]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.265, 0.6, 22.113)
 collision_layer = 0
 collision_mask = 2
 monitorable = false
 script = ExtResource("5_hazard")
-damage = 1
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Hazards/Spike19"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hazards/Spike19" unique_id=1030660593]
 shape = SubResource("HazardCell")
 
-[node name="Spike20" type="Area3D" parent="Hazards"]
+[node name="Spike20" type="Area3D" parent="Hazards" unique_id=873690967]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.265, 0.6, 24.219)
 collision_layer = 0
 collision_mask = 2
 monitorable = false
 script = ExtResource("5_hazard")
-damage = 1
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Hazards/Spike20"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hazards/Spike20" unique_id=388135997]
 shape = SubResource("HazardCell")
 
-[node name="Spike21" type="Area3D" parent="Hazards"]
+[node name="Spike21" type="Area3D" parent="Hazards" unique_id=1850121253]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.159, 0.6, -24.219)
 collision_layer = 0
 collision_mask = 2
 monitorable = false
 script = ExtResource("5_hazard")
-damage = 1
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Hazards/Spike21"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hazards/Spike21" unique_id=1538261318]
 shape = SubResource("HazardCell")
 
-[node name="Spike22" type="Area3D" parent="Hazards"]
+[node name="Spike22" type="Area3D" parent="Hazards" unique_id=841095812]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.159, 0.6, -22.113)
 collision_layer = 0
 collision_mask = 2
 monitorable = false
 script = ExtResource("5_hazard")
-damage = 1
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Hazards/Spike22"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hazards/Spike22" unique_id=1497320527]
 shape = SubResource("HazardCell")
 
-[node name="Spike23" type="Area3D" parent="Hazards"]
+[node name="Spike23" type="Area3D" parent="Hazards" unique_id=1536030715]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.265, 0.6, -24.219)
 collision_layer = 0
 collision_mask = 2
 monitorable = false
 script = ExtResource("5_hazard")
-damage = 1
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Hazards/Spike23"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hazards/Spike23" unique_id=860840972]
 shape = SubResource("HazardCell")
 
-[node name="Spike24" type="Area3D" parent="Hazards"]
+[node name="Spike24" type="Area3D" parent="Hazards" unique_id=1702908208]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.265, 0.6, -22.113)
 collision_layer = 0
 collision_mask = 2
 monitorable = false
 script = ExtResource("5_hazard")
-damage = 1
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Hazards/Spike24"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hazards/Spike24" unique_id=1950416916]
 shape = SubResource("HazardCell")
 
-[node name="Spike25" type="Area3D" parent="Hazards"]
+[node name="Spike25" type="Area3D" parent="Hazards" unique_id=1272713957]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.689, 0.6, 38.961)
 collision_layer = 0
 collision_mask = 2
 monitorable = false
 script = ExtResource("5_hazard")
-damage = 1
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Hazards/Spike25"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hazards/Spike25" unique_id=793336926]
 shape = SubResource("HazardCell")
 
 [node name="SpawnPoints" type="Node3D" parent="." unique_id=1408016820]
@@ -622,7 +597,7 @@ _spawnable_scenes = PackedStringArray("res://enemies/enemy.tscn")
 spawn_path = NodePath("..")
 
 [node name="CastleGate" parent="." unique_id=817625298 instance=ExtResource("6_gate")]
-transform = Transform3D(0, 0, 0.889, 0, 0.889, 0, -0.889, 0, 0, 23.103956, 0.24, 23.557041)
+transform = Transform3D(0, 0, 0.889, 0, 0.889, 0, -0.889, 0, 0, 22.98287, 0.24, 23.557041)
 
 [node name="Area3D" type="Area3D" parent="CastleGate" unique_id=1646951946]
 monitorable = false
