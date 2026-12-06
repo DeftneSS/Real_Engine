@@ -10,7 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://iaekcuya67hy" path="res://scene/level_3.tscn" id="8_target"]
 [ext_resource type="Script" uid="uid://by4f3l2bt6rk3" path="res://components/pressure_plate_group.gd" id="9_group"]
 [ext_resource type="PackedScene" path="res://assets/props/pressure_plate/pressure_plate.tscn" id="10_plate"]
-[ext_resource type="PackedScene" path="res://assets/props/dungeon_chest/dungeon_chest.tscn" id="11_chest"]
+[ext_resource type="PackedScene" path="res://weapon/loot_chest.tscn" id="11_chest"]
 
 [sub_resource type="ProceduralSkyMaterial" id="SkyMat"]
 sky_top_color = Color(0.07, 0.07, 0.11, 1)
@@ -579,8 +579,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.537, 0.24, -3.159)
 [node name="PlateSouth" parent="PressurePlates" unique_id=19708424 instance=ExtResource("10_plate")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.537, 0.24, 28.431)
 
-[node name="DungeonChest" parent="." unique_id=1192547270 instance=ExtResource("11_chest")]
+[node name="LootChest" parent="." unique_id=1192547270 instance=ExtResource("11_chest")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.05, 0.24, -36.85)
+start_hidden = true
 
 [node name="Hint" type="CanvasLayer" parent="." unique_id=552083362]
 
@@ -621,5 +622,5 @@ vertical_alignment = 1
 
 [connection signal="solved" from="PressurePlates" to="CastleGate" method="open"]
 [connection signal="solved" from="PressurePlates" to="CastleGate/Area3D" method="unlock"]
-[connection signal="solved" from="PressurePlates" to="DungeonChest" method="show"]
+[connection signal="solved" from="PressurePlates" to="LootChest" method="appear"]
 [connection signal="solved" from="PressurePlates" to="Hint" method="hide"]

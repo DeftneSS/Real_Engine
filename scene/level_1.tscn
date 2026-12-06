@@ -8,7 +8,7 @@
 [ext_resource type="PackedScene" path="res://assets/props/door/castle_gate.tscn" id="6_gate"]
 [ext_resource type="Script" uid="uid://dfh0u8bdesyrq" path="res://components/scene_portal_component.gd" id="7_portal"]
 [ext_resource type="PackedScene" uid="uid://bnxw4web8woe0" path="res://scene/level_2.tscn" id="8_target"]
-[ext_resource type="PackedScene" path="res://assets/props/dungeon_chest/dungeon_chest.tscn" id="11_chest"]
+[ext_resource type="PackedScene" path="res://weapon/loot_chest.tscn" id="11_chest"]
 
 [sub_resource type="ProceduralSkyMaterial" id="SkyMat"]
 sky_top_color = Color(0.08, 0.08, 0.12, 1)
@@ -633,8 +633,9 @@ target_scene = ExtResource("8_target")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.4, 0)
 shape = SubResource("GateTrigger")
 
-[node name="DungeonChest" parent="." unique_id=95683438 instance=ExtResource("11_chest")]
+[node name="LootChest" parent="." unique_id=95683438 instance=ExtResource("11_chest")]
 transform = Transform3D(0.44129676, 0, -0.8973612, 0, 1, 0, 0.8973612, 0, 0.44129676, 20.01, 0.24, 20.218042)
+start_hidden = true
 
 [node name="EndScreen" type="CanvasLayer" parent="." unique_id=1953416333]
 
@@ -649,4 +650,4 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [connection signal="objectives_cleared" from="." to="CastleGate" method="open"]
-[connection signal="objectives_cleared" from="." to="DungeonChest" method="show"]
+[connection signal="objectives_cleared" from="." to="LootChest" method="appear"]
