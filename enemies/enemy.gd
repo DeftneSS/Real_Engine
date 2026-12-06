@@ -40,6 +40,7 @@ func _physics_process(delta: float) -> void:
 		var direction: Vector3 = target.global_position - global_position
 		direction.y = 0
 		direction = direction.normalized()
+		direction = _avoid_walls(direction)
 		target_speed = Vector2(direction.x, direction.z) * move_speed
 		model.rotation.y = lerp_angle(model.rotation.y, atan2(direction.x, direction.z), 0.1)
 	anim_state = &"run" if target else &"idle"
@@ -82,3 +83,30 @@ func _apply_anim_state(state: StringName) -> void:
 		return
 	animator.get_animation(clip).loop_mode = Animation.LOOP_LINEAR
 	animator.play(clip)
+	
+
+
+func _avoid_walls(direction: Vector3) -> Vector3:
+	if not is_on_wall():
+		return direction
+
+	var normal: Vector3 = get_wall_normal()
+	normal.y = 0
+	if normal.length_squared() < 0.001:
+		return direction
+	normal = normal.normalized()
+
+	var into: float = direction.dot(normal)
+	if into >= 0.0:
+		return direction  # ya se está alejando de la pared
+
+	# Tangente a la pared. Elige el lado hacia el que ya venía moviéndose,
+	# así no oscila entre izquierda y derecha delante del obstáculo.
+	var tangent: Vector3 = Vector3.UP.cross(normal)
+	var reference: Vector3 = Vector3(velocity.x, 0, velocity.z)
+	if reference.length_squared() < 0.01:
+		reference = direction
+	if tangent.dot(reference) < 0.0:
+		tangent = -tangent
+
+	return (direction - normal * into + tangent * 0.6).normalized()

@@ -1,20 +1,12 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://dfrdorxh774y2"]
 
-[ext_resource type="Script" path="res://enemies/enemy.gd" id="1_enemy"]
-[ext_resource type="Script" path="res://components/health_component.gd" id="2_health"]
-[ext_resource type="Script" path="res://components/hitbox_component.gd" id="3_hitbox"]
-[ext_resource type="Script" path="res://components/contact_damage_component.gd" id="4_contact"]
+[ext_resource type="Script" uid="uid://c1bqygdchv7wk" path="res://enemies/enemy.gd" id="1_enemy"]
+[ext_resource type="Script" uid="uid://my1uxg0ve1j1" path="res://components/health_component.gd" id="2_health"]
+[ext_resource type="Script" uid="uid://dqpvaquk03hsy" path="res://components/hitbox_component.gd" id="3_hitbox"]
+[ext_resource type="Script" uid="uid://bn3elot86ksmh" path="res://components/contact_damage_component.gd" id="4_contact"]
 [ext_resource type="PackedScene" uid="uid://cc64dw646ljxo" path="res://assets/characters/Zombie.glb" id="5_zombie"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_enemy"]
-
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_hitbox"]
-radius = 0.6
-height = 2.2
-
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_contact"]
-radius = 0.7
-height = 2.2
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_enemy"]
 properties/0/path = NodePath(".:position")
@@ -27,50 +19,57 @@ properties/2/path = NodePath(".:anim_state")
 properties/2/spawn = true
 properties/2/replication_mode = 1
 
-[node name="Enemy" type="CharacterBody3D"]
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_hitbox"]
+radius = 0.6
+height = 2.2
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_contact"]
+radius = 0.7
+height = 2.2
+
+[node name="Enemy" type="CharacterBody3D" unique_id=409985719]
+collision_layer = 8
+safe_margin = 0.04
 script = ExtResource("1_enemy")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1966083055]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4563465, 0)
 shape = SubResource("CapsuleShape3D_enemy")
 
-[node name="Label3D" type="Label3D" parent="."]
+[node name="Label3D" type="Label3D" parent="." unique_id=1182037695]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6557393, 0)
 billboard = 1
 text = "Enemy"
 
-[node name="Model" type="Node3D" parent="."]
+[node name="Model" type="Node3D" parent="." unique_id=1123551657]
 
-; Zombie is lifted by the collision capsule's bottom offset (CollisionShape3D y=1.456 - capsule half-height 1.0)
-; so its feet rest on the floor; scale matches the player mage's ~2.16 body height.
-[node name="Zombie" parent="Model" instance=ExtResource("5_zombie")]
+[node name="Zombie" parent="Model" unique_id=606875409 instance=ExtResource("5_zombie")]
 transform = Transform3D(0.575, 0, 0, 0, 0.575, 0, 0, 0, 0.575, 0, 0.4563465, 0)
 
-[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="."]
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=786849912]
 replication_config = SubResource("SceneReplicationConfig_enemy")
 
-[node name="HealthComponent" type="Node" parent="."]
+[node name="HealthComponent" type="Node" parent="." unique_id=1382614853]
 script = ExtResource("2_health")
 max_health = 45
 
-[node name="HitboxComponent" type="Area3D" parent="." node_paths=PackedStringArray("health_component")]
+[node name="HitboxComponent" type="Area3D" parent="." unique_id=214810625 node_paths=PackedStringArray("health_component")]
 collision_layer = 4
 collision_mask = 0
 monitoring = false
 script = ExtResource("3_hitbox")
 health_component = NodePath("../HealthComponent")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="HitboxComponent"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HitboxComponent" unique_id=301113958]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4563465, 0)
 shape = SubResource("CapsuleShape3D_hitbox")
 
-[node name="ContactDamageComponent" type="Area3D" parent="."]
+[node name="ContactDamageComponent" type="Area3D" parent="." unique_id=2109021940]
 collision_layer = 0
 collision_mask = 2
 monitorable = false
 script = ExtResource("4_contact")
-damage = 1
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="ContactDamageComponent"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ContactDamageComponent" unique_id=2003690135]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4563465, 0)
 shape = SubResource("CapsuleShape3D_contact")
