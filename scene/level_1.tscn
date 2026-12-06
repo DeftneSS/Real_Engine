@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bdlvueh6n00lr" path="res://scene/level_1.gd" id="1_level"]
 [ext_resource type="PackedScene" uid="uid://itg32ygcx6nc" path="res://players/player.tscn" id="2_player"]
-[ext_resource type="PackedScene" path="res://enemies/enemy.tscn" id="3_enemy"]
+[ext_resource type="PackedScene" uid="uid://dfrdorxh774y2" path="res://enemies/enemy.tscn" id="3_enemy"]
 [ext_resource type="MeshLibrary" uid="uid://ddicl6742rlmg" path="res://assets/tilesets/low_poly_dungeon/low_poly_dungeon_library.tres" id="4_lib"]
 [ext_resource type="Script" uid="uid://bn3elot86ksmh" path="res://components/contact_damage_component.gd" id="5_hazard"]
 [ext_resource type="PackedScene" path="res://assets/props/door/castle_gate.tscn" id="6_gate"]
@@ -576,7 +576,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.583, 1, 1.053)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26.325, 1, 15.795)
 
 [node name="Marker3D6" type="Marker3D" parent="EnemySpawnPoints" unique_id=280275725]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.371, 1, 15.795)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1304526, 1, 17.228128)
 
 [node name="Marker3D7" type="Marker3D" parent="EnemySpawnPoints" unique_id=1890767167]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.583, 1, 13.689)
@@ -593,7 +593,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.901, 1, 30.537)
 [node name="Enemies" type="Node3D" parent="." unique_id=261450237]
 
 [node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="Enemies" unique_id=384304961]
-_spawnable_scenes = PackedStringArray("res://enemies/enemy.tscn")
+_spawnable_scenes = PackedStringArray("uid://dfrdorxh774y2")
 spawn_path = NodePath("..")
 
 [node name="CastleGate" parent="." unique_id=817625298 instance=ExtResource("6_gate")]

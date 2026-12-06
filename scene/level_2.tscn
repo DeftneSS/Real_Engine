@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bxidmvuo1o1e7" path="res://scene/level_2.gd" id="1_level"]
 [ext_resource type="PackedScene" uid="uid://itg32ygcx6nc" path="res://players/player.tscn" id="2_player"]
-[ext_resource type="PackedScene" path="res://enemies/enemy.tscn" id="3_enemy"]
+[ext_resource type="PackedScene" uid="uid://dfrdorxh774y2" path="res://enemies/enemy.tscn" id="3_enemy"]
 [ext_resource type="MeshLibrary" uid="uid://ddicl6742rlmg" path="res://assets/tilesets/low_poly_dungeon/low_poly_dungeon_library.tres" id="4_lib"]
 [ext_resource type="Script" uid="uid://bn3elot86ksmh" path="res://components/contact_damage_component.gd" id="5_hazard"]
 [ext_resource type="PackedScene" path="res://assets/props/door/castle_gate.tscn" id="6_gate"]
@@ -532,11 +532,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.016434, 1, 36.855)
 [node name="Enemies" type="Node3D" parent="." unique_id=767579760]
 
 [node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="Enemies" unique_id=589858021]
-_spawnable_scenes = PackedStringArray("res://enemies/enemy.tscn")
+_spawnable_scenes = PackedStringArray("uid://dfrdorxh774y2")
 spawn_path = NodePath("..")
 
 [node name="CastleGate" parent="." unique_id=644295690 instance=ExtResource("6_gate")]
 transform = Transform3D(0.889, 0, 0, 0, 0.889, 0, 0, 0, 0.889, 0, 0.24, -39.9346)
+open_angle_degrees = -100.0
 
 [node name="Area3D" type="Area3D" parent="CastleGate" unique_id=1526519852]
 monitorable = false

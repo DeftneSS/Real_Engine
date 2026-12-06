@@ -15,14 +15,19 @@ var _claimed: Dictionary = {}
 var _prompt: Label
 var _choice: WeaponChoice
 var _active: bool = true
+var _chest_layer: int = 1
+
+@onready var _chest: StaticBody3D = $Chest
 
 
 func _ready() -> void:
 	_build_prompt()
 	_build_marker()
+	_chest_layer = _chest.collision_layer
 	if start_hidden:
 		_active = false
 		hide()
+		_set_solid(false)
 
 
 ## Reveals the chest and lets players open it. Runs on every peer, because the
@@ -30,6 +35,15 @@ func _ready() -> void:
 func appear() -> void:
 	_active = true
 	show()
+	_set_solid(true)
+
+
+## Hiding a node never disables its physics in Godot, so the body has to be
+## switched off explicitly or players bump into an invisible chest.
+func _set_solid(solid: bool) -> void:
+	if _chest == null:
+		return
+	_chest.set_deferred("collision_layer", _chest_layer if solid else 0)
 
 
 func _physics_process(_delta: float) -> void:
