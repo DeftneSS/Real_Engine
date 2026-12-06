@@ -5,6 +5,7 @@ extends Node
 
 signal health_changed(current_health: int, max_health: int)
 signal died
+signal revived
 
 @export var max_health: int = 6
 
@@ -28,6 +29,13 @@ func take_damage(amount: int) -> void:
 	_set_health.rpc(maxi(current_health - amount, 0))
 
 
+## Brings a dead player back. One heart is 2 health points.
+func revive(amount: int) -> void:
+	if not multiplayer.is_server() or not is_dead():
+		return
+	_set_health.rpc(clampi(amount, 1, max_health))
+
+
 ## Replaces the bonus granted by the equipped weapon. Extra points are added
 ## to the current health; losing bonus health cannot drop a living player to 0.
 func set_bonus(bonus: int) -> void:
@@ -45,10 +53,13 @@ func set_bonus(bonus: int) -> void:
 func _set_health(value: int) -> void:
 	if not _from_server():
 		return
+	var was_dead: bool = is_dead()
 	current_health = value
 	health_changed.emit(current_health, max_health)
 	if is_dead():
 		died.emit()
+	elif was_dead:
+		revived.emit()
 
 
 @rpc("any_peer", "call_local", "reliable")

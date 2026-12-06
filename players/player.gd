@@ -44,7 +44,10 @@ const TUTORIAL_HUD_SCENE: PackedScene = preload("res://ui/tutorial_hud.tscn")
 @export var camera_min_pitch: float = -20
 @export var camera_max_pitch: float = 30
 
+const REVIVE_HEALTH: int = 2
+
 var _weapon: Weapon
+var _revive_marker: ReviveMarker
 ## Index into WEAPON_SCENES; set by Level._spawn_player before _ready().
 var weapon_index: int = 0
 ## Set while the loot cards are open so the mouse click does not recapture
@@ -79,6 +82,7 @@ func _ready() -> void:
 	weapon_socket.add_child(_weapon)
 
 	health_component.died.connect(_on_died)
+	health_component.revived.connect(_on_revived)
 	if is_multiplayer_authority():
 		spring_arm_3d.add_excluded_object(get_rid())
 		if get_window().has_focus():
@@ -128,8 +132,28 @@ func _on_died() -> void:
 	set_physics_process(false)
 	collision_shape_3d.set_deferred("disabled", true)
 	hitbox_component.set_deferred("monitorable", false)
+	if _revive_marker == null:
+		_revive_marker = ReviveMarker.new()
+		_revive_marker.name = "ReviveMarker"
+		add_child(_revive_marker)
 	if multiplayer.is_server():
 		Debug.log("%s died" % label_3d.text)
+
+
+func _on_revived() -> void:
+	add_to_group("players")
+	model.show()
+	label_3d.show()
+	set_physics_process(true)
+	collision_shape_3d.set_deferred("disabled", false)
+	hitbox_component.set_deferred("monitorable", true)
+	if _revive_marker:
+		_revive_marker.queue_free()
+		_revive_marker = null
+
+
+func revive_one_heart() -> void:
+	health_component.revive(REVIVE_HEALTH)
 
 
 func _unhandled_input(event: InputEvent) -> void:
