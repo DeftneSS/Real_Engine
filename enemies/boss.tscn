@@ -1,0 +1,44 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://enemies/enemy.tscn" id="1_enemy"]
+
+; Boss = Enemy scaled 3x: same feet offset (0.456 * 3) and tripled capsule sizes.
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_boss"]
+radius = 1.5
+height = 6.0
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_boss_hitbox"]
+radius = 1.8
+height = 6.6
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_boss_contact"]
+radius = 2.1
+height = 6.6
+
+[node name="Boss" instance=ExtResource("1_enemy")]
+move_speed = 2.0
+display_name = "BOSS"
+
+[node name="CollisionShape3D" parent="." index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.369, 0)
+shape = SubResource("CapsuleShape3D_boss")
+
+[node name="Label3D" parent="." index="1"]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 8.4, 0)
+
+[node name="Zombie" parent="Model" index="0"]
+transform = Transform3D(1.725, 0, 0, 0, 1.725, 0, 0, 0, 1.725, 0, 1.369, 0)
+
+[node name="HealthComponent" parent="." index="4"]
+max_health = 200
+
+[node name="CollisionShape3D" parent="HitboxComponent" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.669, 0)
+shape = SubResource("CapsuleShape3D_boss_hitbox")
+
+[node name="ContactDamageComponent" parent="." index="6"]
+damage = 2
+
+[node name="CollisionShape3D" parent="ContactDamageComponent" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.669, 0)
+shape = SubResource("CapsuleShape3D_boss_contact")

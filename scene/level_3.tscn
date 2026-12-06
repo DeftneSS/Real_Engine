@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" path="res://enemies/enemy.tscn" id="3_enemy"]
 [ext_resource type="MeshLibrary" uid="uid://ddicl6742rlmg" path="res://assets/tilesets/low_poly_dungeon/low_poly_dungeon_library.tres" id="4_lib"]
 [ext_resource type="Script" uid="uid://bn3elot86ksmh" path="res://components/contact_damage_component.gd" id="5_hazard"]
+[ext_resource type="PackedScene" path="res://enemies/boss.tscn" id="6_boss"]
 
 [sub_resource type="ProceduralSkyMaterial" id="SkyMat"]
 sky_top_color = Color(0.05, 0.04, 0.07, 1)
@@ -32,6 +33,7 @@ size = Vector3(2.106, 1.2, 2.106)
 script = ExtResource("1_level")
 player_scene = ExtResource("2_player")
 enemy_scene = ExtResource("3_enemy")
+boss_scene = ExtResource("6_boss")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=59451676]
 environment = SubResource("Env")
@@ -806,7 +808,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.32477, 1, 1.053)
 [node name="Enemies" type="Node3D" parent="." unique_id=1599182118]
 
 [node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="Enemies" unique_id=1627358671]
-_spawnable_scenes = PackedStringArray("res://enemies/enemy.tscn")
+_spawnable_scenes = PackedStringArray("res://enemies/enemy.tscn", "res://enemies/boss.tscn")
 spawn_path = NodePath("..")
 
 [node name="BossSpawnPoint" type="Marker3D" parent="." unique_id=1597276176]
