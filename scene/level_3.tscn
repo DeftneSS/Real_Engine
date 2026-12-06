@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://onooqsg7u021" path="res://scene/level_3.gd" id="1_level"]
 [ext_resource type="PackedScene" uid="uid://itg32ygcx6nc" path="res://players/player.tscn" id="2_player"]
-[ext_resource type="PackedScene" path="res://enemies/enemy.tscn" id="3_enemy"]
+[ext_resource type="PackedScene" uid="uid://dfrdorxh774y2" path="res://enemies/enemy.tscn" id="3_enemy"]
 [ext_resource type="MeshLibrary" uid="uid://ddicl6742rlmg" path="res://assets/tilesets/low_poly_dungeon/low_poly_dungeon_library.tres" id="4_lib"]
 [ext_resource type="Script" uid="uid://bn3elot86ksmh" path="res://components/contact_damage_component.gd" id="5_hazard"]
 [ext_resource type="PackedScene" path="res://enemies/boss.tscn" id="6_boss"]
@@ -70,7 +70,7 @@ metadata/_editor_floor_ = Vector3(0, 0, 0)
 mesh_library = ExtResource("4_lib")
 cell_size = Vector3(2.106, 3.06, 2.106)
 data = {
-"cells": PackedInt32Array(65519, 65528, 69, 65519, 65529, 69, 65519, 65527, 69, 8, 4, 69, 9, 4, 69, 7, 4, 69, 65533, 9, 26, 65533, 8, 26, 65533, 7, 26, 2, 9, 26, 2, 8, 26, 2, 7, 26, 4, 1, 26, 3, 1, 26, 3, 2, 26, 4, 2, 26, 65530, 2, 26, 65529, 2, 26, 65529, 1, 26, 65530, 1, 26, 65532, 65522, 26, 65533, 65522, 26, 0, 65522, 26, 1, 65522, 26, 0, 65523, 26, 1, 65523, 26, 65533, 65523, 26, 65532, 65523, 26, 12, 65525, 26, 12, 65524, 26, 11, 65524, 26, 11, 65525, 26, 11, 65535, 26, 11, 65534, 26, 12, 65534, 26, 12, 65535, 26, 65522, 65524, 26, 65523, 65524, 26, 65523, 65525, 26, 65522, 65525, 26, 65522, 65534, 26, 65522, 65535, 26, 65523, 65535, 26, 65523, 65534, 26)
+"cells": PackedInt32Array(65519, 65528, 69, 65519, 65529, 69, 65519, 65527, 69, 8, 4, 69, 9, 4, 69, 7, 4, 69, 65533, 9, 26, 65533, 8, 26, 65533, 7, 26, 2, 9, 26, 2, 8, 26, 2, 7, 26, 4, 1, 26, 3, 1, 26, 3, 2, 26, 4, 2, 26, 65530, 2, 26, 65529, 2, 26, 65529, 1, 26, 65530, 1, 26, 65532, 65522, 26, 65533, 65522, 26, 0, 65522, 26, 1, 65522, 26, 0, 65523, 26, 1, 65523, 26, 65533, 65523, 26, 65532, 65523, 26, 12, 65525, 26, 12, 65524, 26, 11, 65524, 26, 11, 65525, 26, 11, 65535, 26, 11, 65534, 26, 12, 65534, 26, 12, 65535, 26, 65522, 65524, 26, 65523, 65524, 26, 65523, 65525, 26, 65522, 65525, 26, 65522, 65534, 26, 65522, 65535, 26, 65523, 65535, 26, 65523, 65534, 26, 131058, 65522, 34, 131063, 65522, 34, 65542, 65522, 34, 65547, 65522, 34, 65547, 1, 34, 65542, 1, 34, 65537, 1, 34, 131068, 1, 34, 131063, 1, 34, 131058, 1, 34)
 }
 metadata/_editor_floor_ = Vector3(0, 0, 0)
 
@@ -808,7 +808,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.32477, 1, 1.053)
 [node name="Enemies" type="Node3D" parent="." unique_id=1599182118]
 
 [node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="Enemies" unique_id=1627358671]
-_spawnable_scenes = PackedStringArray("res://enemies/enemy.tscn", "res://enemies/boss.tscn")
+_spawnable_scenes = PackedStringArray("uid://dfrdorxh774y2", "res://enemies/boss.tscn")
 spawn_path = NodePath("..")
 
 [node name="BossSpawnPoint" type="Marker3D" parent="." unique_id=1597276176]

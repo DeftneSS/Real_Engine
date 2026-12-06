@@ -20,6 +20,7 @@ var LOBBY_PLAYER_SCENE: PackedScene = preload("res://lobby/lobby_player.tscn")
 
 
 func _ready() -> void:
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	player_name.text = Game.instance.get_current_player().name
 	ready_button.pressed.connect(_toggle_ready)
 	Game.instance.players_updated.connect(_handle_players_updated)

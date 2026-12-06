@@ -573,10 +573,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.053, 1, -13.689)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.583, 1, 1.053)
 
 [node name="Marker3D5" type="Marker3D" parent="EnemySpawnPoints" unique_id=2017229864]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26.325, 1, 15.795)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.11043, 1, 15.795)
 
 [node name="Marker3D6" type="Marker3D" parent="EnemySpawnPoints" unique_id=280275725]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1304526, 1, 17.228128)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.576311, 1, 17.228128)
 
 [node name="Marker3D7" type="Marker3D" parent="EnemySpawnPoints" unique_id=1890767167]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.583, 1, 13.689)
