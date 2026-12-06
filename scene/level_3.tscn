@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://dfh0u8bdesyrq" path="res://components/scene_portal_component.gd" id="7_vm7x3"]
 [ext_resource type="PackedScene" uid="uid://itg32ygcx6nc" path="res://players/player.tscn" id="90_player"]
 [ext_resource type="PackedScene" path="res://enemies/enemy.tscn" id="91_enemy"]
+[ext_resource type="PackedScene" path="res://enemies/boss.tscn" id="92_boss"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_e7s2s"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -27,6 +28,7 @@ size = Vector3(3.3266602, 4.5789795, 1.3896484)
 script = ExtResource("1_rxybe")
 player_scene = ExtResource("90_player")
 enemy_scene = ExtResource("91_enemy")
+boss_scene = ExtResource("92_boss")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=836779784]
 environment = SubResource("Environment_2tnkg")
@@ -71,10 +73,13 @@ transform = Transform3D(3.0081363, 0, 0.1059045, 0, 3.01, 0, -0.1059045, 0, 3.00
 [node name="Marker3D6" type="Marker3D" parent="EnemySpawnPoints" unique_id=1655534541]
 transform = Transform3D(3.0100002, 0, 1.4901161e-08, 0, 3.01, 0, -1.4901161e-08, 0, 3.0100002, 1.8026462, 1.1669586, 21.235258)
 
+[node name="BossSpawnPoint" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 62)
+
 [node name="Enemies" type="Node3D" parent="." unique_id=2109032465]
 
 [node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="Enemies" unique_id=1171930433]
-_spawnable_scenes = PackedStringArray("res://enemies/enemy.tscn")
+_spawnable_scenes = PackedStringArray("res://enemies/enemy.tscn", "res://enemies/boss.tscn")
 spawn_path = NodePath("..")
 
 [node name="XBrickCastleGridMap" type="GridMap" parent="." unique_id=1866149548]

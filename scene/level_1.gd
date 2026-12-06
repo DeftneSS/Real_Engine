@@ -3,6 +3,8 @@ extends Node3D
 
 @export var player_scene: PackedScene
 @export var enemy_scene: PackedScene
+## Optional boss, spawned at the "BossSpawnPoint" node if both exist.
+@export var boss_scene: PackedScene
 @onready var spawn_points: Node3D = $SpawnPoints
 @onready var enemy_spawn_points: Node3D = $EnemySpawnPoints
 @onready var players: Node3D = $Players
@@ -36,6 +38,13 @@ func _ready() -> void:
 		enemy_inst.name = "Enemy%d" % i
 		enemies.add_child(enemy_inst)
 		enemy_inst.global_position = enemy_spawn_points.get_child(i).global_position
+
+	var boss_spawn_point: Node3D = get_node_or_null("BossSpawnPoint")
+	if boss_scene and boss_spawn_point:
+		var boss_inst: Enemy = boss_scene.instantiate()
+		boss_inst.name = "Boss"
+		enemies.add_child(boss_inst)
+		boss_inst.global_position = boss_spawn_point.global_position
 
 
 func _spawn_player(data: Dictionary) -> Node:

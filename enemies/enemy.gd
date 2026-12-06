@@ -3,6 +3,7 @@ extends CharacterBody3D
 
 @export var move_speed: float = 3
 @export var acceleration: float = 20
+@export var display_name: String = "Enemy"
 
 @onready var label_3d: Label3D = $Label3D
 @onready var model: Node3D = $Model
@@ -64,7 +65,7 @@ func _get_nearest_player() -> Node3D:
 
 
 func _on_health_changed(current_health: int, max_health: int) -> void:
-	label_3d.text = "Enemy %d/%d" % [current_health, max_health]
+	label_3d.text = "%s %d/%d" % [display_name, current_health, max_health]
 
 
 func _on_died() -> void:
