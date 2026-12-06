@@ -11,6 +11,12 @@ func _physics_process(_delta: float) -> void:
 	if not is_multiplayer_authority():
 		return
 
+	var player: Player = get_parent() as Player
+	if player and player.weapon_choice_open:
+		move_input = Vector2.ZERO
+		attack = false
+		return
+
 	if not get_window().has_focus():
 		move_input = Vector2.ZERO
 		attack = false

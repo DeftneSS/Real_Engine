@@ -5,7 +5,7 @@
 [ext_resource type="PackedScene" path="res://enemies/enemy.tscn" id="3_1gcq6"]
 [ext_resource type="MeshLibrary" uid="uid://warmurdldbwc" path="res://assets/tilesets/grass_dirt/grass_dirt_library.tres" id="4_a2j0k"]
 [ext_resource type="MeshLibrary" uid="uid://ckdw5dhqvv7pj" path="res://assets/tilesets/brick_castle/brick_castle_library.tres" id="5_i3j6g"]
-[ext_resource type="PackedScene" path="res://assets/props/chest/chest.tscn" id="6_tlh70"]
+[ext_resource type="PackedScene" path="res://weapon/loot_chest.tscn" id="6_tlh70"]
 [ext_resource type="PackedScene" path="res://assets/props/door/castle_gate.tscn" id="7_hs4ge"]
 [ext_resource type="Script" uid="uid://dfh0u8bdesyrq" path="res://components/scene_portal_component.gd" id="8_hidkv"]
 [ext_resource type="PackedScene" uid="uid://bnxw4web8woe0" path="res://scene/level_2.tscn" id="9_3m3n6"]
