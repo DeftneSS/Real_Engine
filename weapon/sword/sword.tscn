@@ -14,7 +14,7 @@ attack_components = [NodePath("MeleeAttackComponent")]
 metadata/_custom_type_script = "uid://db7x4y67ebr2g"
 
 [node name="SwordModel" parent="." unique_id=1090438346 instance=ExtResource("2_k1vqw")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.22745407, 0)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0.22745407, 0)
 
 [node name="Area3D" type="Area3D" parent="SwordModel" unique_id=500560733]
 
