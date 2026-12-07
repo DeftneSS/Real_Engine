@@ -20,7 +20,7 @@ const DAMAGE: Array = [
 ]
 const HEALTH: Array = [
 	[2, 2, 4, 4],
-	[2, 3, 4, 5],
+	[4, 4, 6, 6],
 	[4, 6, 8, 10],
 ]
 
