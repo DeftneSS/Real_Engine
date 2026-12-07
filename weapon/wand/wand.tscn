@@ -20,5 +20,5 @@ script = ExtResource("3_bcktl")
 projectile_scene = ExtResource("4_q4ny6")
 projectile_speed = 50.0
 damage = 5
-cooldown = 0.25
+cooldown = 0.4
 metadata/_custom_type_script = "uid://nnddtt5b6sij"

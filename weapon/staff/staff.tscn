@@ -19,9 +19,8 @@ metadata/_custom_type_script = "uid://db7x4y67ebr2g"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1175874, 0)
 script = ExtResource("1_lfdlx")
 projectile_scene = ExtResource("2_proj")
-projectile_speed = null
 damage = 10
-cooldown = 0.75
+cooldown = 0.8
 metadata/_custom_type_script = "uid://nnddtt5b6sij"
 
 [node name="StaffModel" parent="." unique_id=2046229487 instance=ExtResource("3_c7qdh")]
