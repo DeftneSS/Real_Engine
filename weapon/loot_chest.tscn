@@ -1,21 +1,20 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene format=3 uid="uid://c1i1n2fj7fnc4"]
 
-[ext_resource type="Script" path="res://weapon/loot_chest.gd" id="1_script"]
+[ext_resource type="Script" uid="uid://5bfk0f2508j1" path="res://weapon/loot_chest.gd" id="1_script"]
 [ext_resource type="PackedScene" path="res://assets/props/dungeon_chest/dungeon_chest.tscn" id="2_chest"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_area"]
 size = Vector3(1.8, 1.6, 1.8)
 
-[node name="LootChest" type="Node3D"]
+[node name="LootChest" type="Node3D" unique_id=1969125608]
 script = ExtResource("1_script")
 
-[node name="Chest" parent="." instance=ExtResource("2_chest")]
+[node name="Chest" parent="." unique_id=2032345677 instance=ExtResource("2_chest")]
 
-[node name="InteractArea" type="Area3D" parent="."]
+[node name="InteractArea" type="Area3D" parent="." unique_id=1843593918]
 collision_layer = 0
-collision_mask = 1
 monitorable = false
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="InteractArea"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="InteractArea" unique_id=107806958]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
 shape = SubResource("BoxShape3D_area")

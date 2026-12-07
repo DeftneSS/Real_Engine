@@ -31,8 +31,8 @@ const HEALTH: Array = [
 
 const SCENES: Array[PackedScene] = [
 	preload("res://weapon/sword/sword.tscn"),
-	preload("res://weapon/spellgun/spellgun.tscn"),
-	preload("res://weapon/stave/basic_stave/basic_stave.tscn"),
+	preload("res://weapon/wand/wand.tscn"),
+	preload("res://weapon/staff/staff.tscn"),
 ]
 
 

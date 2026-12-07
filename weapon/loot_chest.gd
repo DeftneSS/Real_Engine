@@ -94,7 +94,6 @@ func request_open() -> void:
 		_pending[sender] = WeaponStats.roll_offers()
 	_deliver.rpc_id(sender, _pending[sender])
 
-
 @rpc("any_peer", "call_local", "reliable")
 func _deliver(offers: PackedInt32Array) -> void:
 	if multiplayer.get_remote_sender_id() > 1:

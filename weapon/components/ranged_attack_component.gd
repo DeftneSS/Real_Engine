@@ -1,4 +1,4 @@
-class_name ProjectileAttackComponent
+class_name RangedAttackComponent
 extends AttackComponent
 ## Fires `projectile_scene` through a private MultiplayerSpawner: the server
 ## spawns it once and every peer builds its own copy from the same data

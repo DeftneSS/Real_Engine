@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://bc5s23g5spb1d"]
+
+[ext_resource type="Script" uid="uid://db7x4y67ebr2g" path="res://weapon/weapon.gd" id="1_opmya"]
+[ext_resource type="PackedScene" uid="uid://k31ykspnjs8o" path="res://assets/weapons/wand.gltf" id="2_sva3b"]
+[ext_resource type="Script" uid="uid://nnddtt5b6sij" path="res://weapon/components/ranged_attack_component.gd" id="3_bcktl"]
+[ext_resource type="PackedScene" uid="uid://nrg5fhrjld32" path="res://weapon/projectile/bullet_projectile.tscn" id="4_q4ny6"]
+
+[node name="Wand" type="Node3D" unique_id=21910333 node_paths=PackedStringArray("attack_components")]
+script = ExtResource("1_opmya")
+weapon_name = "Varita"
+attack_components = [NodePath("ProjectileAttackComponent")]
+metadata/_custom_type_script = "uid://db7x4y67ebr2g"
+
+[node name="WandModel" parent="." unique_id=650536804 instance=ExtResource("2_sva3b")]
+
+[node name="ProjectileAttackComponent" type="Node3D" parent="." unique_id=1097050134]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6768017, 0)
+script = ExtResource("3_bcktl")
+projectile_scene = ExtResource("4_q4ny6")
+projectile_speed = 100.0
+damage = 5
+cooldown = 0.2
+metadata/_custom_type_script = "uid://nnddtt5b6sij"
