@@ -4,24 +4,24 @@ extends RefCounted
 ## Sword deals the least and grants the most health. Bow deals more and grants
 ## less health. Staff deals the most and grants none. Staff health stays 0.
 
-enum Kind { SWORD, BOW, STAFF }
+enum Kind { WAND, STAFF, SWORD }
 enum Rarity { UNCOMMON, RARE, EPIC, LEGENDARY }
 
-const KIND_NAMES: PackedStringArray = ["Espada", "Varita", "Bastón"]
+const KIND_NAMES: PackedStringArray = ["Varita", "Bastón", "Espada"]
 const SCENES: Array[PackedScene] = [
-	preload("res://weapon/sword/sword.tscn"),
 	preload("res://weapon/wand/wand.tscn"),
 	preload("res://weapon/staff/staff.tscn"),
+	preload("res://weapon/sword/sword.tscn"),
 ]
 const DAMAGE: Array = [
-	[6, 8, 12, 16],
-	[10, 14, 18, 24],
-	[14, 18, 24, 32],
+	[5, 7, 9, 11],
+	[10, 14, 18, 22],
+	[12, 18, 24, 30],
 ]
 const HEALTH: Array = [
-	[4, 6, 8, 12],
-	[2, 2, 4, 6],
-	[0, 0, 0, 0],
+	[2, 2, 4, 4],
+	[2, 3, 4, 5],
+	[4, 6, 8, 10],
 ]
 
 const RARITY_NAMES: PackedStringArray = ["Poco común", "Rara", "Épica", "Legendaria"]

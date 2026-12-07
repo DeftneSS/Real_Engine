@@ -4,7 +4,11 @@
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_x52no"]
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sva3b"]
+albedo_color = Color(0.3372549, 0.5921569, 1, 1)
+
 [sub_resource type="SphereShape3D" id="SphereShape3D_proj"]
+radius = 0.35679123
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_proj"]
 properties/0/path = NodePath(".:position")
@@ -21,8 +25,9 @@ speed = 10.0
 metadata/_custom_type_script = "uid://dyu0dc3d73s0v"
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1459675703]
-transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+transform = Transform3D(0.2, 0, 0, 0, -8.742278e-09, -0.2, 0, 0.2, -8.742278e-09, 0, 0, 0)
 mesh = SubResource("CapsuleMesh_x52no")
+surface_material_override/0 = SubResource("StandardMaterial3D_sva3b")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1478108243]
 shape = SubResource("SphereShape3D_proj")
