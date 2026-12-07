@@ -12,7 +12,7 @@ extends CharacterBody3D
 @onready var dash_timer: Timer = $DashTimer
 @onready var dash_cooldown_timer: Timer = $DashCooldownTimer
 
-@onready var weapon_socket: Node3D = $Model/WeaponSocket
+@onready var weapon_socket: Node3D = $Model/SkeletonMage/Rig_Medium/Skeleton3D/RightHand/Socket
 @onready var animator: AnimationPlayer = $Model/SkeletonMage/AnimationPlayer
 @onready var collision_shape_3d: CollisionShape3D = $CollisionShape3D
 @onready var health_component: HealthComponent = $HealthComponent
@@ -23,9 +23,9 @@ extends CharacterBody3D
 ## all peers build the same scene at the same node path (required for the
 ## animation RPC to route correctly).
 const WEAPON_SCENES: Array[PackedScene] = [
+	preload("res://weapon/staff/staff.tscn"),
+	preload("res://weapon/wand/wand.tscn"),
 	preload("res://weapon/sword/sword.tscn"),
-	preload("res://weapon/spellgun/spellgun.tscn"),
-	preload("res://weapon/stave/basic_stave/basic_stave.tscn"),
 ]
 const PAUSE_MENU_SCENE: PackedScene = preload("res://ui/pause_menu.tscn")
 const TUTORIAL_HUD_SCENE: PackedScene = preload("res://ui/tutorial_hud.tscn")
@@ -231,7 +231,7 @@ func _physics_process(delta: float) -> void:
 			attack(attack_pressed)
 			if attack_pressed:
 				# One-shot cast clip on every peer; takes priority over loops.
-				_play_spellcast.rpc()
+				_play_attack.rpc()
 		# Locomotion state is evaluated every frame; while the one-shot cast
 		# clip plays, _play_loop() defers to it instead of interrupting.
 		if not is_on_floor():
@@ -268,26 +268,34 @@ func attack(just_pressed: bool = true) -> void:
 func _apply_anim_state(state: StringName) -> void:
 	match state:
 		&"run":
-			_play_loop(&"Running_A")
+			_play_loop(&"Player/Running_A")
 		&"jump":
-			_play_loop(&"Jump_Idle")
+			_play_loop(&"Player/Jump_Idle")
 		_:
-			_play_loop(&"Idle")
+			_play_loop(&"Player/Idle_A")
 
 
 ## One-shot cast clip, retriggered on every attack press. While it plays it
 ## takes priority over locomotion loops; when it finishes the current
 ## locomotion state resumes.
 @rpc("authority", "call_local", "reliable")
-func _play_spellcast() -> void:
+func _play_attack() -> void:
 	animator.stop()
-	animator.play(&"Spellcast_Shoot")
+	match _weapon.weapon_type:
+		Weapon.WeaponKind.MELEE:
+			animator.play(&"Player/Melee_1H_Attack_Slice_Horizontal")
+		_:
+			animator.play(&"Player/Ranged_Magic_Spellcasting")
 
 
 func _play_loop(clip: StringName) -> void:
-	if animator.is_playing() and animator.current_animation == &"Spellcast_Shoot":
+	var current: StringName = animator.current_animation
+	# Defer to the one-shot attack clip until it finishes.
+	if animator.is_playing() and (
+		current == &"Player/Melee_1H_Attack_Slice_Horizontal"
+		or current == &"Player/Ranged_Magic_Spellcasting"):
 		return
-	if animator.current_animation == clip and animator.is_playing():
+	if current == clip and animator.is_playing():
 		return
 	var animation: Animation = animator.get_animation(clip)
 	animation.loop_mode = Animation.LOOP_LINEAR

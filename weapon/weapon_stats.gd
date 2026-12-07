@@ -7,17 +7,12 @@ extends RefCounted
 enum Kind { SWORD, BOW, STAFF }
 enum Rarity { UNCOMMON, RARE, EPIC, LEGENDARY }
 
-const KIND_NAMES: PackedStringArray = ["Espada", "Arco", "Bastón"]
-const RARITY_NAMES: PackedStringArray = ["Poco común", "Rara", "Épica", "Legendaria"]
-const RARITY_COLORS: Array[Color] = [
-	Color(0.35, 0.8, 0.4),
-	Color(0.35, 0.6, 1.0),
-	Color(0.72, 0.4, 0.95),
-	Color(1.0, 0.72, 0.28),
+const KIND_NAMES: PackedStringArray = ["Espada", "Varita", "Bastón"]
+const SCENES: Array[PackedScene] = [
+	preload("res://weapon/sword/sword.tscn"),
+	preload("res://weapon/wand/wand.tscn"),
+	preload("res://weapon/staff/staff.tscn"),
 ]
-## Uncommon 40, rare 30, epic 20, legendary 10.
-const RARITY_WEIGHTS: PackedInt32Array = [40, 30, 20, 10]
-
 const DAMAGE: Array = [
 	[6, 8, 12, 16],
 	[10, 14, 18, 24],
@@ -29,12 +24,15 @@ const HEALTH: Array = [
 	[0, 0, 0, 0],
 ]
 
-const SCENES: Array[PackedScene] = [
-	preload("res://weapon/sword/sword.tscn"),
-	preload("res://weapon/wand/wand.tscn"),
-	preload("res://weapon/staff/staff.tscn"),
+const RARITY_NAMES: PackedStringArray = ["Poco común", "Rara", "Épica", "Legendaria"]
+const RARITY_COLORS: Array[Color] = [
+	Color(0.35, 0.8, 0.4),
+	Color(0.35, 0.6, 1.0),
+	Color(0.72, 0.4, 0.95),
+	Color(1.0, 0.72, 0.28),
 ]
-
+## Uncommon 40, rare 30, epic 20, legendary 10.
+const RARITY_WEIGHTS: PackedInt32Array = [40, 30, 20, 10]
 
 static func damage(kind: Kind, rarity: Rarity) -> int:
 	return int(DAMAGE[kind][rarity])

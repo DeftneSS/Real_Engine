@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bnys24e7cm2v7"
-path="res://.godot/imported/Skeleton_Mage.glb-8ed4166921364ebe1253746329599a26.scn"
+path="res://.godot/imported/skeleton_mage.glb-4479076e9cee025babe70fca653b7b7f.scn"
 
 [deps]
 
-source_file="res://assets/characters/Skeleton_Mage.glb"
-dest_files=["res://.godot/imported/Skeleton_Mage.glb-8ed4166921364ebe1253746329599a26.scn"]
+source_file="res://assets/characters/skeleton_mage.glb"
+dest_files=["res://.godot/imported/skeleton_mage.glb-4479076e9cee025babe70fca653b7b7f.scn"]
 
 [params]
 

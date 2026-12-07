@@ -2,9 +2,9 @@
 
 [ext_resource type="Script" uid="uid://bqy2hlpq16utr" path="res://players/player.gd" id="1_l271l"]
 [ext_resource type="PackedScene" uid="uid://c4ydhc8tdeu62" path="res://input_synchronizer.tscn" id="2_i6aj8"]
+[ext_resource type="PackedScene" uid="uid://ddrw1j5nwyyyv" path="res://assets/characters/skeleton_mage.tscn" id="3_g8xtg"]
 [ext_resource type="Script" uid="uid://my1uxg0ve1j1" path="res://components/health_component.gd" id="3_health"]
 [ext_resource type="Script" uid="uid://dqpvaquk03hsy" path="res://components/hitbox_component.gd" id="4_hitbox"]
-[ext_resource type="PackedScene" uid="uid://bnys24e7cm2v7" path="res://assets/characters/Skeleton_Mage.glb" id="5_mage"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_iwpo4"]
 
@@ -40,11 +40,8 @@ wait_time = 0.1
 
 [node name="Model" type="Node3D" parent="." unique_id=1638909321]
 
-[node name="SkeletonMage" parent="Model" unique_id=2100000001 instance=ExtResource("5_mage")]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 0)
-
-[node name="WeaponSocket" type="Node3D" parent="Model" unique_id=503912343]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 1.15, -0.35)
+[node name="SkeletonMage" parent="Model" unique_id=511660821 instance=ExtResource("3_g8xtg")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -0.0003694892, 0.0034993887, 0.0002901554)
 
 [node name="CameraPivot" type="Node3D" parent="." unique_id=810192007]
 
@@ -69,6 +66,7 @@ one_shot = true
 script = ExtResource("3_health")
 
 [node name="HitboxComponent" type="Area3D" parent="." unique_id=388112106 node_paths=PackedStringArray("health_component")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06371695, 0)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
@@ -77,7 +75,7 @@ health_component = NodePath("../HealthComponent")
 invulnerability_time = 1.0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="HitboxComponent" unique_id=739779369]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4563465, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2151804, 0)
 shape = SubResource("CapsuleShape3D_hitbox")
 
 [connection signal="timeout" from="DashTimer" to="." method="_on_dash_timer_timeout"]

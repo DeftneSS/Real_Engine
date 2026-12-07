@@ -25,5 +25,6 @@ debug_color = Color(0.87809634, 0.00039351702, 0.82983035, 0.41960785)
 [node name="MeleeAttackComponent" type="Node3D" parent="." unique_id=472654113 node_paths=PackedStringArray("hitbox")]
 script = ExtResource("2_dvccu")
 hitbox = NodePath("../SwordModel/Area3D")
-attack_animation = &"swing"
+damage = 15
+cooldown = 0.5
 metadata/_custom_type_script = "uid://c0f5dc720ro6y"

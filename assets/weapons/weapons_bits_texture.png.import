@@ -2,20 +2,17 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://yqds3e401d2y"
-path.s3tc="res://.godot/imported/Skeleton_Mage_skeleton_texture.png-52bfa1c42f2ed24c85ae6dc69172922e.s3tc.ctex"
+uid="uid://bsh3p8v6bjko8"
+path.s3tc="res://.godot/imported/weapons_bits_texture.png-7c8bc7694defb69aa86c48ff75195197.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
-generator_parameters={
-"md5": "661544b1e8ba10b5a0c98b638eae6d0b"
-}
 
 [deps]
 
-source_file="res://assets/characters/Skeleton_Mage_skeleton_texture.png"
-dest_files=["res://.godot/imported/Skeleton_Mage_skeleton_texture.png-52bfa1c42f2ed24c85ae6dc69172922e.s3tc.ctex"]
+source_file="res://assets/weapons/weapons_bits_texture.png"
+dest_files=["res://.godot/imported/weapons_bits_texture.png-7c8bc7694defb69aa86c48ff75195197.s3tc.ctex"]
 
 [params]
 

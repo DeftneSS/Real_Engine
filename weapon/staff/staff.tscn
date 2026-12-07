@@ -11,6 +11,7 @@ script/source = "extends Weapon
 [node name="Staff" type="Node3D" unique_id=356169310 node_paths=PackedStringArray("attack_components")]
 script = SubResource("GDScript_s6k7k")
 weapon_name = "Baston"
+weapon_type = 1
 attack_components = [NodePath("RangedAttackComponent")]
 metadata/_custom_type_script = "uid://db7x4y67ebr2g"
 
@@ -18,7 +19,9 @@ metadata/_custom_type_script = "uid://db7x4y67ebr2g"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1175874, 0)
 script = ExtResource("1_lfdlx")
 projectile_scene = ExtResource("2_proj")
-cooldown = 0.5
+projectile_speed = null
+damage = 10
+cooldown = 0.75
 metadata/_custom_type_script = "uid://nnddtt5b6sij"
 
 [node name="StaffModel" parent="." unique_id=2046229487 instance=ExtResource("3_c7qdh")]
