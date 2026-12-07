@@ -20,9 +20,14 @@ var wielder_id: int = 1:
 		for skill_component: AttackComponent in skill_components:
 			skill_component.wielder_id = value
 
-func attack(direction: Vector3, just_pressed: bool = true) -> void:
+## Returns true when at least one component actually started a swing, so the
+## wielder can retrigger the attack animation on each successful attack.
+func attack(direction: Vector3, just_pressed: bool = true) -> bool:
+	var started: bool = false
 	for attack_component: AttackComponent in attack_components:
-		attack_component.attack(direction, just_pressed)
+		if attack_component.attack(direction, just_pressed):
+			started = true
+	return started
 
 
 func skill(direction: Vector3) -> void:

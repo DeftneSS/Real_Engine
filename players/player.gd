@@ -228,9 +228,9 @@ func _physics_process(delta: float) -> void:
 		anim_state = &"jump"
 	else:
 		if attack_held:
-			attack(attack_pressed)
-			if attack_pressed:
-				# One-shot cast clip on every peer; takes priority over loops.
+			# Replay the cast clip whenever a swing actually starts, so holding
+			# the button loops the animation at the weapon's attack rate.
+			if attack(attack_pressed):
 				_play_attack.rpc()
 		# Locomotion state is evaluated every frame; while the one-shot cast
 		# clip plays, _play_loop() defers to it instead of interrupting.
@@ -254,12 +254,13 @@ func _physics_process(delta: float) -> void:
 		is_dashing = false
 	
 
-func attack(just_pressed: bool = true) -> void:
+## Returns true when the weapon actually started a swing (cooldown-gated).
+func attack(just_pressed: bool = true) -> bool:
 	# Only the owner knows the real camera aim; the weapon replicates the result.
 	if not is_multiplayer_authority():
-		return
+		return false
 	var direction: Vector3 = -camera_3d.global_transform.basis.z
-	_weapon.attack(direction, just_pressed)
+	return _weapon.attack(direction, just_pressed)
 
 
 ## Play a looping locomotion clip on every peer. Called locally by the owner
@@ -275,17 +276,16 @@ func _apply_anim_state(state: StringName) -> void:
 			_play_loop(&"Player/Idle_A")
 
 
-## One-shot cast clip, retriggered on every attack press. While it plays it
-## takes priority over locomotion loops; when it finishes the current
+## One-shot cast clip, retriggered on every successful attack. While it plays
+## it takes priority over locomotion loops; when it finishes the current
 ## locomotion state resumes.
 @rpc("authority", "call_local", "reliable")
 func _play_attack() -> void:
-	animator.stop()
 	match _weapon.weapon_type:
 		Weapon.WeaponKind.MELEE:
-			animator.play(&"Player/Melee_1H_Attack_Slice_Horizontal")
+			animator.play(&"Player/Melee_1H_Attack_Slice_Horizontal", 0.15)
 		_:
-			animator.play(&"Player/Ranged_Magic_Spellcasting")
+			animator.play(&"Player/Ranged_Magic_Spellcasting", 0.15)
 
 
 func _play_loop(clip: StringName) -> void:

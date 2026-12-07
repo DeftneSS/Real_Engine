@@ -28,16 +28,20 @@ func _ready() -> void:
 ## `just_pressed` marks the press edge of the attack input; semi-automatic
 ## components (`automatic = false`) only fire on that edge, while automatic
 ## ones fire on every call, relying on `cooldown` to set the rate.
-func attack(direction: Vector3, just_pressed: bool = true) -> void:
+## Returns true when a swing actually started (i.e. it passed the cooldown),
+## so callers can drive feedback (e.g. restart the attack animation) at the
+## same rate as the attacks.
+func attack(direction: Vector3, just_pressed: bool = true) -> bool:
 	if not automatic and not just_pressed:
-		return
+		return false
 	if not _can_attack:
-		return
+		return false
 	_start_cooldown()
 	if multiplayer.is_server():
 		_attack(direction)
 	else:
 		_attack_request.rpc_id(1, direction)
+	return true
 
 
 ## Server-only entry point for remote wielders. `_can_attack` doubles as a

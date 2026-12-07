@@ -5,7 +5,7 @@
 [sub_resource type="SphereMesh" id="SphereMesh_proj"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vbi72"]
-albedo_color = Color(0.40784314, 0.08235294, 0.84313726, 1)
+albedo_color = Color(0.40784314, 0.68235296, 0.84313726, 1)
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_proj"]
 radius = 0.41709203

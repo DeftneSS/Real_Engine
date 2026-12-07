@@ -13,7 +13,7 @@ func _draw() -> void:
 			draw_rect(Rect2(center.x - 26, size.y - 42, 52, 8), tint)
 			draw_rect(Rect2(center.x - 4, size.y - 34, 8, 24), tint.darkened(0.35))
 		WeaponStats.Kind.WAND:
-			draw_line(Vector2(center.x, size.y - 10), Vector2(center.x, 30), tint, 6.0, true)
+			draw_line(Vector2(center.x, size.y - 20), Vector2(center.x, 30), tint, 6.0, true)
 			draw_circle(Vector2(center.x, 22), 12, tint)
 		_:
 			draw_line(Vector2(center.x, size.y - 12), Vector2(center.x, 30), tint, 6.0, true)
