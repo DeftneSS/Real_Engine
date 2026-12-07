@@ -44,13 +44,14 @@ wait_time = 0.1
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -0.0003694892, 0.0034993887, 0.0002901554)
 
 [node name="CameraPivot" type="Node3D" parent="." unique_id=810192007]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.036367655)
 
 [node name="SpringArm3D" type="SpringArm3D" parent="CameraPivot" unique_id=1478529418]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 3.07, 0)
-spring_length = 3.0
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 2.5, 0)
+spring_length = 2.5
 
 [node name="Camera3D" type="Camera3D" parent="CameraPivot/SpringArm3D" unique_id=936902903]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5957955, -0.9901948, 0.38608718)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5957955, -0.31622434, 0.17802525)
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=332628892]
 replication_config = SubResource("SceneReplicationConfig_i6aj8")

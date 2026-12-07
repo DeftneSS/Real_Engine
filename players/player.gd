@@ -60,14 +60,16 @@ var weapon_choice_open: bool = false
 var _attack_held: bool = false
 
 ## Locomotion animation state. Set by the owning peer in _physics_process and
-## replicated to every other peer through the MultiplayerSynchronizer, so no
-## extra RPC is needed for looping clips (idle/run/jump).
+## replicated to every other peer through the MultiplayerSynchronizer. The
+## setter fires on every peer as the synced value arrives, so the playback
+## is applied locally only - no RPC (an authority-only RPC would wrongly
+## trigger on remote peers and be rejected).
 @export var anim_state: StringName = &"idle" :
 	set(value):
 		if anim_state == value:
 			return
 		anim_state = value
-		_apply_anim_state.rpc(value)
+		_apply_anim_state(value)
 
 func _ready() -> void:
 	sync_timer.timeout.connect(_on_sync_timeout)
@@ -263,9 +265,8 @@ func attack(just_pressed: bool = true) -> bool:
 	return _weapon.attack(direction, just_pressed)
 
 
-## Play a looping locomotion clip on every peer. Called locally by the owner
-## (via the anim_state setter) and remotely through the RPC.
-@rpc("authority", "call_local", "reliable")
+## Play a looping locomotion clip on every peer. Called locally on each peer
+## by the anim_state setter as the MultiplayerSynchronizer replicates it.
 func _apply_anim_state(state: StringName) -> void:
 	match state:
 		&"run":
